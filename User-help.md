@@ -26,6 +26,6 @@ Dot Plots
 =========
 The dot plots tab shows all the local and global plots (see the Legend section of this page) of the current view.
 
-URL and Cookies
+Cookies and URL
 ===============
 The current session's parameters and color scheme are saved to a cookie. This means they will be persistent between uses of the viewer. Every change to the parameters is also reflected in the URL. This allows allows easy sharing of context views. Note: if parameters are specified in the URL they will overload any that are loaded from a cookie.
