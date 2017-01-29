@@ -71,6 +71,7 @@ GCV assumes each returned track's genes are in the order they occur on the track
     });
   ```
 
+
 **Search Micro-Synteny Tracks**
 ----
 Takes a query track, that is, an ordered list of gene family identifiers and search parameters: minimum number of matched families and maximum number of non-matched families between any two matched families.
@@ -146,6 +147,7 @@ GCV assumes each returned track's genes are in the order they occur on the track
     });
   ```
 
+
 **Gene to Query**
 ----
 Takes a focus gene identifier and the number of neighbors as input and passes them to the **basic micro-synteny tracks** service.
@@ -205,6 +207,71 @@ GCV assumes the returned track's genes are in the order they occur on the focus 
       data: {
         gene: ["glyma.Glyma.06G088000"],
         numNeighbors: 7
+      },
+      type : "POST",
+      success : function (r) {
+        console.log(r);
+      }
+    });
+  ```
+
+
+**Macro-Synteny Tracks**
+----
+Takes a reference chromosome and a set of aligned chromosomes.
+Returns the synteny blocks of the aligned chromosomes with positions relative to the reference chromosome.
+
+* **URL**
+
+  /macro-synteny/
+
+* **Method:**
+
+  `POST`
+  
+*  **URL Params**
+
+   **Required:**
+ 
+  None
+
+* **Data Params**
+
+  `chromosome=chromosome_id` <br />
+  `results=[chromosome_id, ...]`
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:**
+  ```javascript
+  {
+    chromosome: String,
+    length: Integer,
+    tracks: [{
+      chromosome: String,
+      blocks: [{
+        start: Integer,
+        stop: Integer,
+        orientation: "-" | "+"
+      }, ...]
+    }, ...]
+  }
+  ```
+ 
+* **Error Response:**
+
+  * **Code:** 404 NOT FOUND
+
+* **Sample Call:**
+
+  ```javascript
+    $.ajax({
+      url: "/gene-to-query/",
+      dataType: "json",
+      data: {
+        chromosomes: "glyma.Chr06",
+        results: ["aradu.Aradu.A08", "cicar.Ca4"]
       },
       type : "POST",
       success : function (r) {
