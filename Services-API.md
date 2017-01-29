@@ -19,7 +19,7 @@ Returns the set of tracks centered about the given focus genes.
 
 * **Data Params**
 
-  `genes=[gene_id, ...]`
+  `genes=[gene_id, ...]` <br />
   `numNeighbors=Number`
 
 * **Success Response:**
