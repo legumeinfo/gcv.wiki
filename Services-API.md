@@ -94,8 +94,8 @@ GCV assumes each returned track's genes are in the order they occur on the track
 * **Data Params**
 
   `query=[family_id, ...]` <br />
-  `numMatchedFamilies` <br />
-  `numNonFamily`
+  `numMatchedFamilies=Integer` <br />
+  `numNonFamily=Integer`
 
 * **Success Response:**
 
@@ -138,6 +138,73 @@ GCV assumes each returned track's genes are in the order they occur on the track
         query: ["phytozome_10_2.59177331", "phytozome_10_2.59249630", "phytozome_10_2.59166071"],
         numMatchedFamilies: 6,
         numNonFamily: 3
+      },
+      type : "POST",
+      success : function (r) {
+        console.log(r);
+      }
+    });
+  ```
+
+**Gene to Query**
+----
+Takes a focus gene identifier and the number of neighbors as input and passes them to the **basic micro-synteny tracks** service.
+Returns the ordered list of genes from the resulting basic track.
+GCV assumes the returned track's genes are in the order they occur on the focus gene's chromosome.
+
+* **URL**
+
+  /gene-to-query/
+
+* **Method:**
+
+  `POST`
+  
+*  **URL Params**
+
+   **Required:**
+ 
+  None
+
+* **Data Params**
+
+  `query=[family_id, ...]` <br />
+  `numNeighbors=Integer`
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:**
+  ```javascript
+  {
+    chromosome_name: String,
+    chromosome_id: String,
+    species_name: String,
+    species_id: String,
+    genes: [{
+      id: String,
+      name: String,
+      fmin: Integer,
+      fmax: Integer,
+      strand: 0 | -1 | 1,
+      family: String
+    }, ...]
+  }
+  ```
+ 
+* **Error Response:**
+
+  * **Code:** 404 NOT FOUND
+
+* **Sample Call:**
+
+  ```javascript
+    $.ajax({
+      url: "/gene-to-query/",
+      dataType: "json",
+      data: {
+        gene: ["glyma.Glyma.06G088000"],
+        numNeighbors: 7
       },
       type : "POST",
       success : function (r) {
