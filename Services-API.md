@@ -279,3 +279,64 @@ Returns the synteny blocks of the aligned chromosomes with positions relative to
       }
     });
   ```
+
+
+**Nearest Gene**
+----
+Takes a chromosome and a position on the chromosome.
+Returns the gene nearest to that position on the chromosome.
+
+* **URL**
+
+  /nearest-gene/
+
+* **Method:**
+
+  `POST`
+  
+*  **URL Params**
+
+   **Required:**
+ 
+  None
+
+* **Data Params**
+
+  `chromosome=chromosome_id` <br />
+  `position=Integer`
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:**
+  ```javascript
+  {
+    id: String,
+    name: String,
+    fmin: Integer,
+    fmax: Integer,
+    strand: 0 | -1 | 1,
+    family: String
+  }
+  ```
+ 
+* **Error Response:**
+
+  * **Code:** 404 NOT FOUND
+
+* **Sample Call:**
+
+  ```javascript
+    $.ajax({
+      url: "/gene-to-query/",
+      dataType: "json",
+      data: {
+        chromosomes: "glyma.Chr06",
+        results: ["aradu.Aradu.A08", "cicar.Ca4"]
+      },
+      type : "POST",
+      success : function (r) {
+        console.log(r);
+      }
+    });
+  ```
