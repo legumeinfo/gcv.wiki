@@ -26,28 +26,28 @@ Returns the set of tracks centered about the given focus genes.
 
   * **Code:** 200 <br />
     **Content:**
-    ```json
-    {
-      families: [{
-        id : String,
-        name : String
-      }, ...],
-      groups: [{
-        chromosome_name: String,
-        chromosome_id: String,
-        species_name: String,
-        species_id: String,
-        genes: [{
-          id: String,
-          name: String,
-          fmin: Integer,
-          fmax: Integer,
-          strand: 0 | -1 | 1,
-          family: String
-        }]
-      }, ...]
-    }
-    ```
+  ```javascript
+  {
+    families: [{
+      id : String,
+      name : String
+    }, ...],
+    groups: [{
+      chromosome_name: String,
+      chromosome_id: String,
+      species_name: String,
+      species_id: String,
+      genes: [{
+        id: String,
+        name: String,
+        fmin: Integer,
+        fmax: Integer,
+        strand: 0 | -1 | 1,
+        family: String
+      }]
+    }, ...]
+  }
+  ```
  
 * **Error Response:**
 
