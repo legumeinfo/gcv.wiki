@@ -1,0 +1,1 @@
+This is the RESTful API that defines the services consumed by the Genome Context Viewer.
