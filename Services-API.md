@@ -20,11 +20,14 @@ Returns the set of tracks centered about the given focus genes.
 * **Data Params**
 
   `genes=[gene_id, ...]`
+  `numNeighbors=Number`
 
 * **Success Response:**
 
   * **Code:** 200 <br />
-    **Content:** `{
+    **Content:**
+    ```json
+    {
       families: [{
         id : String,
         name : String
@@ -43,7 +46,8 @@ Returns the set of tracks centered about the given focus genes.
           family: String
         }]
       }, ...]
-    }{ id : 12, name : "Michael Bloom" }`
+    }
+    ```
  
 * **Error Response:**
 
@@ -56,8 +60,8 @@ Returns the set of tracks centered about the given focus genes.
       url: "/micro-synteny-basic/",
       dataType: "json",
       data: {
-        "genes": ["lotja.Lj0g3v0166889", "Ccicar.Ca_05015_gene"],
-        "numNeighbors": 10
+        genes: ["lotja.Lj0g3v0166889", "Ccicar.Ca_05015_gene"],
+        numNeighbors: 10
       },
       type : "POST",
       success : function (r) {
