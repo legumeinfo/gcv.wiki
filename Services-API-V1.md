@@ -54,6 +54,10 @@ GCV assumes each returned track's genes are in the order they occur on the track
 
   * **Code:** 404 NOT FOUND
 
+  OR
+
+  * **Code:** 400 BAD REQUEST
+
 * **Sample Call:**
 
   ```javascript
@@ -129,6 +133,10 @@ GCV assumes each returned track's genes are in the order they occur on the track
 
   * **Code:** 404 NOT FOUND
 
+  OR
+
+  * **Code:** 400 BAD REQUEST
+
 * **Sample Call:**
 
   ```javascript
@@ -198,6 +206,10 @@ GCV assumes the returned track's genes are in the order they occur on the focus 
 
   * **Code:** 404 NOT FOUND
 
+  OR
+
+  * **Code:** 400 BAD REQUEST
+
 * **Sample Call:**
 
   ```javascript
@@ -263,6 +275,10 @@ Returns the synteny blocks of the aligned chromosomes with positions relative to
 
   * **Code:** 404 NOT FOUND
 
+  OR
+
+  * **Code:** 400 BAD REQUEST
+
 * **Sample Call:**
 
   ```javascript
@@ -324,6 +340,10 @@ Returns the gene nearest to that position on the chromosome.
 
   * **Code:** 404 NOT FOUND
 
+  OR
+
+  * **Code:** 400 BAD REQUEST
+
 * **Sample Call:**
 
   ```javascript
@@ -383,6 +403,10 @@ Takes a set of gene families and a chromosome as input and returns all the genes
 * **Error Response:**
 
   * **Code:** 404 NOT FOUND
+
+  OR
+
+  * **Code:** 400 BAD REQUEST
 
 * **Sample Call:**
 
