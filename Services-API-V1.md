@@ -6,7 +6,7 @@ GCV assumes each returned track's genes are in the order they occur on the track
 
 * **URL**
 
-  /micro-synteny-basic/
+  /v1/micro-synteny-basic/
 
 * **Method:**
 
@@ -80,7 +80,7 @@ GCV assumes each returned track's genes are in the order they occur on the track
 
 * **URL**
 
-  /micro-synteny-search/
+  /v1/micro-synteny-search/
 
 * **Method:**
 
@@ -156,7 +156,7 @@ GCV assumes the returned track's genes are in the order they occur on the focus 
 
 * **URL**
 
-  /gene-to-query/
+  /v1/gene-to-query/
 
 * **Method:**
 
@@ -223,7 +223,7 @@ Returns the synteny blocks of the aligned chromosomes with positions relative to
 
 * **URL**
 
-  /macro-synteny/
+  /v1/macro-synteny/
 
 * **Method:**
 
@@ -288,7 +288,7 @@ Returns the gene nearest to that position on the chromosome.
 
 * **URL**
 
-  /nearest-gene/
+  /v1/nearest-gene/
 
 * **Method:**
 
