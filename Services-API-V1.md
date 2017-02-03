@@ -159,7 +159,7 @@ GCV assumes each returned track's genes are in the order they occur on the track
 **Gene to Query**
 ----
 Takes a focus gene identifier and the number of neighbors as input and passes them to the **basic micro-synteny tracks** service.
-Returns the ordered list of genes from the resulting basic track.
+Returns the resulting basic track.
 GCV assumes the returned track's genes are in the order they occur on the focus gene's chromosome.
 
 * **URL**
