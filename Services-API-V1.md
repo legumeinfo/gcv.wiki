@@ -178,7 +178,7 @@ GCV assumes the returned track's genes are in the order they occur on the focus 
 
 * **Data Params**
 
-  `query=[family_id, ...]` <br />
+  `gene=gene_id` <br />
   `neighbors=Integer`
 
 * **Success Response:**
@@ -217,7 +217,7 @@ GCV assumes the returned track's genes are in the order they occur on the focus 
       url: "/v1/gene-to-query-track/",
       dataType: "json",
       data: {
-        gene: ["glyma.Glyma.06G088000"],
+        gene: "glyma.Glyma.06G088000",
         neighbors: 7
       },
       type : "POST",
