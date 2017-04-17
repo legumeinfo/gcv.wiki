@@ -1,35 +1,35 @@
 The Genome Context Viewer was originally developed for the [Legume Information System](https://legumeinfo.org/) and the [Legume Federation](https://legumefederation.org/). Here you will find a variety of non-legume examples.
 
-== Hox ==
+## Hox
 
-=== Gene Cluster ===
+### Gene Cluster
 [[img/hox.png]]
 
-== Drosophila ==
+## Drosophila
 
-=== Segmental Rearrangements ===
+### Segmental Rearrangements
 [[img/drosophila.png]]
 
-== Yeast ==
+## Yeast
 
-=== Interspecific and Evidence for Ancient Duplication ===
+### Interspecific and Evidence for Ancient Duplication
 [[img/yeast.png]]
 
-== Nematode ==
+## Nematode
 
-=== Conserved Segments ===
+### Conserved Segments
 [[img/nematode.png]]
 
-=== Dotplots ===
-[[img/nematodeDotplots.png]]
+### Dotplots
+[[img/nematodePlots.png]]
 
-== Mammalian ==
+## Mammalian
 
-=== CNVs ===
+### CNVs
 [[img/mammalianCNVs.png]]
 
-=== BRCA1 ===
+### BRCA1
 [[img/mammalianBRCA1.png]]
 
-=== Interchromosomal Segmental Duplication in Chimpanzee ===
+### Interchromosomal Segmental Duplication in Chimpanzee
 [[img/mammalian.png]]
