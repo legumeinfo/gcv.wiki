@@ -249,6 +249,8 @@ Returns the synteny blocks of the aligned chromosomes with positions relative to
     chromosome: String,
     length: Integer,
     tracks: [{
+      genus: String,
+      species: String,
       chromosome: String,
       blocks: [{
         start: Integer,
