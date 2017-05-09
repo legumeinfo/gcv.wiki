@@ -6,7 +6,7 @@ GCV assumes each returned track's genes are in the order they occur on the track
 
 * **URL**
 
-  /micro-synteny-basic/
+  /v1/micro-synteny-basic/
 
 * **Method:**
 
@@ -21,7 +21,7 @@ GCV assumes each returned track's genes are in the order they occur on the track
 * **Data Params**
 
   `genes=[gene_id, ...]` <br />
-  `numNeighbors=Number`
+  `neighbors=Number`
 
 * **Success Response:**
 
@@ -54,15 +54,19 @@ GCV assumes each returned track's genes are in the order they occur on the track
 
   * **Code:** 404 NOT FOUND
 
+  OR
+
+  * **Code:** 400 BAD REQUEST
+
 * **Sample Call:**
 
   ```javascript
     $.ajax({
-      url: "/micro-synteny-basic/",
+      url: "/v1/micro-synteny-basic/",
       dataType: "json",
       data: {
         genes: ["lotja.Lj0g3v0166889", "Ccicar.Ca_05015_gene"],
-        numNeighbors: 10
+        neighbors: 10
       },
       type : "POST",
       success : function (r) {
@@ -80,7 +84,7 @@ GCV assumes each returned track's genes are in the order they occur on the track
 
 * **URL**
 
-  /micro-synteny-search/
+  /v1/micro-synteny-search/
 
 * **Method:**
 
@@ -95,8 +99,8 @@ GCV assumes each returned track's genes are in the order they occur on the track
 * **Data Params**
 
   `query=[family_id, ...]` <br />
-  `numMatchedFamilies=Integer` <br />
-  `numNonFamily=Integer`
+  `matched=Integer` <br />
+  `intermediate=Integer`
 
 * **Success Response:**
 
@@ -129,16 +133,20 @@ GCV assumes each returned track's genes are in the order they occur on the track
 
   * **Code:** 404 NOT FOUND
 
+  OR
+
+  * **Code:** 400 BAD REQUEST
+
 * **Sample Call:**
 
   ```javascript
     $.ajax({
-      url: "/micro-synteny-search/",
+      url: "/v1/micro-synteny-search/",
       dataType: "json",
       data: {
         query: ["phytozome_10_2.59177331", "phytozome_10_2.59249630", "phytozome_10_2.59166071"],
-        numMatchedFamilies: 6,
-        numNonFamily: 3
+        matched: 6,
+        intermediate: 3
       },
       type : "POST",
       success : function (r) {
@@ -151,12 +159,12 @@ GCV assumes each returned track's genes are in the order they occur on the track
 **Gene to Query**
 ----
 Takes a focus gene identifier and the number of neighbors as input and passes them to the **basic micro-synteny tracks** service.
-Returns the ordered list of genes from the resulting basic track.
+Returns the resulting basic track.
 GCV assumes the returned track's genes are in the order they occur on the focus gene's chromosome.
 
 * **URL**
 
-  /gene-to-query/
+  /v1/gene-to-query-track/
 
 * **Method:**
 
@@ -170,8 +178,8 @@ GCV assumes the returned track's genes are in the order they occur on the focus 
 
 * **Data Params**
 
-  `query=[family_id, ...]` <br />
-  `numNeighbors=Integer`
+  `gene=gene_id` <br />
+  `neighbors=Integer`
 
 * **Success Response:**
 
@@ -198,15 +206,19 @@ GCV assumes the returned track's genes are in the order they occur on the focus 
 
   * **Code:** 404 NOT FOUND
 
+  OR
+
+  * **Code:** 400 BAD REQUEST
+
 * **Sample Call:**
 
   ```javascript
     $.ajax({
-      url: "/gene-to-query/",
+      url: "/v1/gene-to-query-track/",
       dataType: "json",
       data: {
-        gene: ["glyma.Glyma.06G088000"],
-        numNeighbors: 7
+        gene: "glyma.Glyma.06G088000",
+        neighbors: 7
       },
       type : "POST",
       success : function (r) {
@@ -223,7 +235,7 @@ Returns the synteny blocks of the aligned chromosomes with positions relative to
 
 * **URL**
 
-  /macro-synteny/
+  /v1/macro-synteny/
 
 * **Method:**
 
@@ -265,14 +277,18 @@ Returns the synteny blocks of the aligned chromosomes with positions relative to
 
   * **Code:** 404 NOT FOUND
 
+  OR
+
+  * **Code:** 400 BAD REQUEST
+
 * **Sample Call:**
 
   ```javascript
     $.ajax({
-      url: "/gene-to-query/",
+      url: "/v1/macro-synteny/",
       dataType: "json",
       data: {
-        chromosomes: "glyma.Chr06",
+        chromosome: "glyma.Chr06",
         results: ["aradu.Aradu.A08", "cicar.Ca4"]
       },
       type : "POST",
@@ -290,7 +306,7 @@ Returns the gene nearest to that position on the chromosome.
 
 * **URL**
 
-  /nearest-gene/
+  /v1/nearest-gene/
 
 * **Method:**
 
@@ -326,15 +342,83 @@ Returns the gene nearest to that position on the chromosome.
 
   * **Code:** 404 NOT FOUND
 
+  OR
+
+  * **Code:** 400 BAD REQUEST
+
 * **Sample Call:**
 
   ```javascript
     $.ajax({
-      url: "/gene-to-query/",
+      url: "/v1/nearest-gene/",
       dataType: "json",
       data: {
-        chromosomes: "glyma.Chr06",
-        results: ["aradu.Aradu.A08", "cicar.Ca4"]
+        chromosome: "glyma.Chr06",
+        position: 15427
+      },
+      type : "POST",
+      success : function (r) {
+        console.log(r);
+      }
+    });
+  ```
+
+
+**Global Plot**
+----
+Takes a set of gene families and a chromosome as input and returns all the genes on the given chromosome that are members of the given gene families.
+
+* **URL**
+
+  /v1/global-plot/
+
+* **Method:**
+
+  `POST`
+  
+*  **URL Params**
+
+   **Required:**
+ 
+  None
+
+* **Data Params**
+
+  `chromosome=chromosome_id` <br />
+  `query=[family_id, ...]`
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:**
+  ```javascript
+  [{
+    id: String,
+    name: String,
+    fmin: Integer,
+    fmax: Integer,
+    strand: 0 | -1 | 1,
+    family: String
+  }, ...]
+  ```
+ 
+* **Error Response:**
+
+  * **Code:** 404 NOT FOUND
+
+  OR
+
+  * **Code:** 400 BAD REQUEST
+
+* **Sample Call:**
+
+  ```javascript
+    $.ajax({
+      url: "/v1/global-plot/",
+      dataType: "json",
+      data: {
+        chromosome: "glyma.Chr06",
+        query: ["phytozome_10_2.59311269", "phytozome_10_2.59048794", "phytozome_10_2.59311269"]
       },
       type : "POST",
       success : function (r) {
