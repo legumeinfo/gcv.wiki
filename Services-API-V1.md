@@ -36,7 +36,8 @@ GCV assumes each returned track's genes are in the order they occur on the track
     groups: [{
       chromosome_name: String,
       chromosome_id: String,
-      species_name: String,
+      genus: String,
+      species: String,
       species_id: String,
       genes: [{
         id: String,
@@ -115,7 +116,8 @@ GCV assumes each returned track's genes are in the order they occur on the track
     groups: [{
       chromosome_name: String,
       chromosome_id: String,
-      species_name: String,
+      genus: String,
+      species: String,
       species_id: String,
       genes: [{
         id: String,
@@ -189,7 +191,8 @@ GCV assumes the returned track's genes are in the order they occur on the focus 
   {
     chromosome_name: String,
     chromosome_id: String,
-    species_name: String,
+    genus: String,
+    species: String,
     species_id: String,
     genes: [{
       id: String,
