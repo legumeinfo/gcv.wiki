@@ -6,7 +6,7 @@ The json contains a list of data-store objects and conforms to the following sch
   {
     id: String,           // a unique identifier with no spaces or symbols
     name: String,         // the name displayed in the UI
-    colors: {
+    macroColors: {
       scriptUrl: String,  // the JavaScript script that will provide the coloring function for macro-synteny data loaded from this data-store
       function: String,   // the coloring function exported by the script
     },
