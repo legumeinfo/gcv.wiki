@@ -29,23 +29,23 @@ GCV assumes each returned track's genes are in the order they occur on the track
     **Content:**
   ```javascript
   {
-    families: [{
-      id : String,
-      name : String
+    "families": [{
+      "id": String,
+      "name": String
     }, ...],
-    groups: [{
-      chromosome_name: String,
-      chromosome_id: String,
-      genus: String,
-      species: String,
-      species_id: String,
-      genes: [{
-        id: String,
-        name: String,
-        fmin: Integer,
-        fmax: Integer,
-        strand: 0 | -1 | 1,
-        family: String
+    "groups": [{
+      "chromosome_name": String,
+      "chromosome_id": String,
+      "genus": String,
+      "species": String,
+      "species_id": String,
+      "genes": [{
+        "id": String,
+        "name": String,
+        "fmin": Integer,
+        "fmax": Integer,
+        "strand": 0 | -1 | 1,
+        "family": String
       }]
     }, ...]
   }
@@ -69,8 +69,8 @@ GCV assumes each returned track's genes are in the order they occur on the track
         genes: ["lotja.Lj0g3v0166889", "Ccicar.Ca_05015_gene"],
         neighbors: 10
       },
-      type : "POST",
-      success : function (r) {
+      type: "POST",
+      success: function (r) {
         console.log(r);
       }
     });
@@ -109,23 +109,23 @@ GCV assumes each returned track's genes are in the order they occur on the track
     **Content:**
   ```javascript
   {
-    families: [{
-      id : String,
-      name : String
+    "families": [{
+      "id": String,
+      "name": String
     }, ...],
-    groups: [{
-      chromosome_name: String,
-      chromosome_id: String,
-      genus: String,
-      species: String,
-      species_id: String,
-      genes: [{
-        id: String,
-        name: String,
-        fmin: Integer,
-        fmax: Integer,
-        strand: 0 | -1 | 1,
-        family: String
+    "groups": [{
+      "chromosome_name": String,
+      "chromosome_id": String,
+      "genus": String,
+      "species": String,
+      "species_id": String,
+      "genes": [{
+        "id": String,
+        "name": String,
+        "fmin": Integer,
+        "fmax": Integer,
+        "strand": 0 | -1 | 1,
+        "family": String
       }]
     }, ...]
   }
@@ -150,8 +150,8 @@ GCV assumes each returned track's genes are in the order they occur on the track
         matched: 6,
         intermediate: 3
       },
-      type : "POST",
-      success : function (r) {
+      type: "POST",
+      success: function (r) {
         console.log(r);
       }
     });
@@ -189,18 +189,18 @@ GCV assumes the returned track's genes are in the order they occur on the focus 
     **Content:**
   ```javascript
   {
-    chromosome_name: String,
-    chromosome_id: String,
-    genus: String,
-    species: String,
-    species_id: String,
-    genes: [{
-      id: String,
-      name: String,
-      fmin: Integer,
-      fmax: Integer,
-      strand: 0 | -1 | 1,
-      family: String
+    "chromosome_name": String,
+    "chromosome_id": String,
+    "genus": String,
+    "species": String,
+    "species_id": String,
+    "genes": [{
+      "id": String,
+      "name": String,
+      "fmin": Integer,
+      "fmax": Integer,
+      "strand": 0 | -1 | 1,
+      "family": String
     }, ...]
   }
   ```
@@ -223,8 +223,8 @@ GCV assumes the returned track's genes are in the order they occur on the focus 
         gene: "glyma.Glyma.06G088000",
         neighbors: 7
       },
-      type : "POST",
-      success : function (r) {
+      type: "POST",
+      success: function (r) {
         console.log(r);
       }
     });
@@ -261,16 +261,16 @@ Returns the synteny blocks of the aligned chromosomes with positions relative to
     **Content:**
   ```javascript
   {
-    chromosome: String,
-    length: Integer,
-    tracks: [{
-      genus: String,
-      species: String,
-      chromosome: String,
-      blocks: [{
-        start: Integer,
-        stop: Integer,
-        orientation: "-" | "+"
+    "chromosome": String,
+    "length": Integer,
+    "tracks": [{
+      "genus": String,
+      "species": String,
+      "chromosome": String,
+      "blocks": [{
+        "start": Integer,
+        "stop": Integer,
+        "orientation": "-" | "+"
       }, ...]
     }, ...]
   }
@@ -294,8 +294,8 @@ Returns the synteny blocks of the aligned chromosomes with positions relative to
         chromosome: "glyma.Chr06",
         results: ["aradu.Aradu.A08", "cicar.Ca4"]
       },
-      type : "POST",
-      success : function (r) {
+      type: "POST",
+      success: function (r) {
         console.log(r);
       }
     });
@@ -332,12 +332,12 @@ Returns the gene nearest to that position on the chromosome.
     **Content:**
   ```javascript
   {
-    id: String,
-    name: String,
-    fmin: Integer,
-    fmax: Integer,
-    strand: 0 | -1 | 1,
-    family: String
+    "id": String,
+    "name": String,
+    "fmin": Integer,
+    "fmax": Integer,
+    "strand": 0 | -1 | 1,
+    "family": String
   }
   ```
  
@@ -359,8 +359,8 @@ Returns the gene nearest to that position on the chromosome.
         chromosome: "glyma.Chr06",
         position: 15427
       },
-      type : "POST",
-      success : function (r) {
+      type: "POST",
+      success: function (r) {
         console.log(r);
       }
     });
@@ -396,12 +396,12 @@ Takes a set of gene families and a chromosome as input and returns all the genes
     **Content:**
   ```javascript
   [{
-    id: String,
-    name: String,
-    fmin: Integer,
-    fmax: Integer,
-    strand: 0 | -1 | 1,
-    family: String
+    "id": String,
+    "name": String,
+    "fmin": Integer,
+    "fmax": Integer,
+    "strand": 0 | -1 | 1,
+    "family": String
   }, ...]
   ```
  
@@ -423,8 +423,8 @@ Takes a set of gene families and a chromosome as input and returns all the genes
         chromosome: "glyma.Chr06",
         query: ["phytozome_10_2.59311269", "phytozome_10_2.59048794", "phytozome_10_2.59311269"]
       },
-      type : "POST",
-      success : function (r) {
+      type: "POST",
+      success: function (r) {
         console.log(r);
       }
     });
