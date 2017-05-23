@@ -1,0 +1,43 @@
+To configure the Genome Context Viewer client, edit the config.json file in the `client/` directory.
+The json contains a list of data-store objects and conforms to the following schema:
+
+```javascript
+{servers: [ 
+  {
+    id: String,           // a unique identifier with no spaces or symbols
+    name: String,         // the name displayed in the UI
+    macroColors: {
+      scriptUrl: String,  // the JavaScript script that will provide the coloring function for macro-synteny data loaded from this data-store
+      function: String,   // the coloring function exported by the script
+    },
+    microBasic: {
+      type: "GET" | "POST",
+      url: String
+    },  
+    microSearch: {
+      type: "GET" | "POST",
+      url: String
+    },  
+    microQuery: {
+      type: "GET" | "POST",
+      url: String
+    },  
+    macro: {
+      type: "GET" | "POST",
+      url: String
+    },  
+    geneLinks: {
+      type: "GET" | "POST",
+      url: String
+    },  
+    plotGlobal: {
+      type: "GET" | "POST",
+      url: String
+    },  
+    nearestGene: {
+      type: "GET" | "POST",
+      url: String
+    }   
+  },
+  ...
+]}
