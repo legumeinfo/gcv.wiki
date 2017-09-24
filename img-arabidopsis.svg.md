@@ -1,1 +1,0 @@
-![](file:///Users/adf/Downloads/arabidopsis.svg)
