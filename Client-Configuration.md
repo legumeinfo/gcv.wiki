@@ -10,7 +10,7 @@ The json contains a list of data-store objects and conforms to the following sch
       "scriptUrl": String,     // the JavaScript script that will provide the coloring function for macro-synteny data loaded from this data-store
       "functionName": String,  // the coloring function exported by the script
     },
-    "microBasic": {
+    "microMulti": {
       "type": "GET" | "POST",
       "url": String
     },  
