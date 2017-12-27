@@ -16,7 +16,9 @@ a few application-specific controlled vocabulary terms that are used.
 ## Loading Data
 
 We typically use the perl scripts from [GMOD](https://github.com/GMOD/Chado/tree/master/chado/bin) (specifically gmod_fasta2gff3.pl and gmod_bulk_load_gff3.pl) to load gff-based representations of chromosomes/scaffolds and gene annotations into chado; but any strategy that populates the standard chado tables for annotation (feature, featureloc) would likely work comparably, provided that the appropriate SequenceOntology terms are used (we really only care about "gene"s, "chromosome"s and "supercontig"s (aka scaffolds) for GCV and ignore pretty much anything else at this time, though note that if you are using the phylotree-based approach to storing gene families, our script does depend on the way that the GMOD script represents the central dogma of 
-`gene -> mRNA -> polypeptide` 
+
+>gene -> mRNA -> polypeptide
+
 in order to effect the appropriate linkages).
 
 After getting the basic annotation in place (or when new annotation is added), scripts/perl/gmod_gene_ordering.pl should
