@@ -4,12 +4,8 @@ The json contains a list of data-store objects and conforms to the following sch
 ```javascript
 {"servers": [ 
   {
-    "id": String,           // a unique identifier with no spaces or symbols
-    "name": String,         // the name displayed in the UI
-    "macroColors": {
-      "scriptUrl": String,     // the JavaScript script that will provide the coloring function for macro-synteny data loaded from this data-store
-      "functionName": String,  // the coloring function exported by the script
-    },
+    "id": String,  // a unique identifier with no spaces or symbols
+    "name": String,  // the name displayed in the UI
     "microMulti": {
       "type": "GET" | "POST",
       "url": String
@@ -25,7 +21,15 @@ The json contains a list of data-store objects and conforms to the following sch
     "macro": {
       "type": "GET" | "POST",
       "url": String
-    },  
+    },
+    "macroColors": {
+      "scriptUrl": String,  // the JavaScript script that will provide the coloring function for macro-synteny data loaded from this data-store
+      "functionName": String,  // the coloring function exported by the script
+    },
+    "familyTreeLink": {
+      "type": "GET" | "POST",
+      "url": String
+    },
     "geneLinks": {
       "type": "GET" | "POST",
       "url": String
