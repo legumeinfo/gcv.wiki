@@ -2,7 +2,14 @@ To configure the Genome Context Viewer client, edit the config.json file in the 
 The json contains a list of data-store objects and conforms to the following schema:
 
 ```javascript
-{"servers": [ 
+{
+  "brand": {
+    "url": String,
+    "img": String,
+    "name": String,
+    "slogan": String
+  },
+  "servers": [ 
   {
     "id": String,  // a unique identifier with no spaces or symbols
     "name": String,  // the name displayed in the UI
