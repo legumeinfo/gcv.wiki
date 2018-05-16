@@ -9,6 +9,20 @@ The json contains a list of data-store objects and conforms to the following sch
     "name": String,
     "slogan": String
   },
+  "dashboard": {
+    "search": {
+      "img": String  // URL to example screenshot
+      "caption": String
+    },
+    "multi": {
+      "img": String  // URL to example screenshot
+      "caption": String
+    },
+    "examples": [String, ...]  // each string should contain HTML with a description and link to an example
+  },
+  "miscellaneous": {
+    "geneSearchPlaceholder": String
+  },
   "servers": [ 
   {
     "id": String,  // a unique identifier with no spaces or symbols
