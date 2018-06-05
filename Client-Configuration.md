@@ -1,4 +1,7 @@
-To configure the Genome Context Viewer client, edit the config.json file in the `client/` directory.
+To configure the Genome Context Viewer client, edit the config.json file in the `client/src/` directory.
+When the app is built, the compiled code is saved to `client/dist/`.
+This includes a copy of config.json.
+Edit this copy to configure the built version of the client.
 The json contains a list of data-store objects and conforms to the following schema:
 
 ```javascript
