@@ -7,6 +7,7 @@ The json contains a list of data-store objects and conforms to the following sch
 ```javascript
 {
   "brand": {
+    "favicon": String  // a URL
     "url": String,
     "img": String,
     "name": String,
