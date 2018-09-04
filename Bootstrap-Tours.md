@@ -33,5 +33,5 @@ var options = {
   timeout: 100,
   error: () => console.log("Failure!"),
 };
-universalClick("#bar, options);
+universalClick("#bar", options);
 ```
