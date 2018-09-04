@@ -8,6 +8,7 @@ Users interested in learning more about GCV should visit:
 ## Developers
 Developers interested in configuring their own version of the GCV client should visit:
 * [[Client Configuration|Client-Configuration]]
+* [[Bootstrap Tours|Bootstrap-Tours]]
 
 Developers interested in deploying the the GCV server on a Chado database should visit:
 * [[Configuring and Loading Chado|Configuring-and-Loading-Chado]]
