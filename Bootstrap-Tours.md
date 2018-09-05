@@ -1,4 +1,4 @@
-GCV supports tours via [Bootstrap Tour](http://bootstraptour.com/). To add a tour to GCV, place the tour script in `config/tours` and add an entry for the tour in `config/config.json` (see [Client Configuration](https://github.com/legumeinfo/lis_context_viewer/wiki/Client-Configuration)). GCV defines a variety of functions in the global namespace (listed below) to help you make Bootstrap tours that function well in a single-page application. See the default tour - `config/tours/default.js` - for examples of how to use these functions.
+GCV supports tours via [Bootstrap Tour](http://bootstraptour.com/). To add a tour to GCV, place the tour script in `config/tours/` and add an entry for the tour in `config/config.json` (see [Client Configuration](https://github.com/legumeinfo/lis_context_viewer/wiki/Client-Configuration)). GCV defines a variety of functions in the global namespace (listed below) to help you make Bootstrap tours that function well in a single-page application. See the default tour - `config/tours/default.js` - for examples of how to use these functions.
 
 ## Helpful Functions
 
@@ -10,7 +10,7 @@ A function that returns a promise that resolves when the document is ready.
 
 * **Usage:**
 
-  `documentReadyPromise();`
+  `documentReadyPromise()`
 
 * **Arguments:**
 
@@ -31,7 +31,7 @@ documentReadyPromise()
 
 ### isVisible
 
-A function that returns boolean indicating whether or not the specified element is visible.
+A function that returns a boolean indicating whether or not the specified element is visible.
 
 * **Usage:**
 
@@ -86,7 +86,7 @@ waitForElement("#foo", "#bar", options);
 
 ### universalClick
 
-A function that programmatically clicks on the specified element, including elements created by other scripts, such as D3. Optionally, the function will wait for the specified element to be added to the DOM before attempting to click on it.
+A function that programmatically clicks the specified element, including elements created by other scripts, such as D3. Optionally, the function will wait for the specified element to be added to the DOM before attempting to click it.
 
 * **Usage:**
 
@@ -96,7 +96,7 @@ A function that programmatically clicks on the specified element, including elem
 
   `selector` - A CSS selector (String) used to select the element to be clicked.<br>
   `options` - An optional object that specifies optional parameter values:
-  * `callback` - A parameterless void function to call when the click event.
+  * `callback` - A parameterless void function to call after the click event.
   * `timeout` - The number of milliseconds (int) to wait for the element defined by `selector` to be added to the DOM before aborting (default=0).
   * `error` - A parameterless void function to call if more than `timeout` milliseconds are spent waiting for the element defined by `selector` to be added to the DOM.
 
@@ -118,7 +118,7 @@ universalClick("#bar", options);
 
 ### waitForElement
 
-A function that waits for the specified element to be added to the DOM. Optionally, the function will call a specified callback function when the specified element has been added to the DOM.
+A function that waits for the specified element to be added to the DOM. Optionally, the function will call a specified callback function after the specified element has been added to the DOM.
 
 * **Usage:**
 
@@ -128,7 +128,7 @@ A function that waits for the specified element to be added to the DOM. Optional
 
   `selector` - A CSS selector (String) used to select the element to be waited for.<br>
   `options` - An optional object that specifies optional parameter values:
-  * `callback` - A void function that takes the HTMLElement defined by `selector` as a parameter that is called when the element defined by `selector` has been added to the DOM.
+  * `callback` - A void function that is called after the element defined by `selector` has been added to the DOM. The HTMLElement defined by `selector` will be passed as a argument.
   * `timeout` - The number of milliseconds (int) to wait for the element defined by `selector` to be added to the DOM before aborting (default=Infinity).
   * `error` - A parameterless void function to call if more than `timeout` milliseconds are spent waiting for the element defined by `selector` to be added to the DOM.
 
