@@ -1,4 +1,4 @@
-GCV supports tours via [Bootstrap Tour](http://bootstraptour.com/). To add a tour to GCV, place the tour script in `config/tours/` and add an entry for the tour in `config/config.json` (see [Client Configuration](https://github.com/legumeinfo/lis_context_viewer/wiki/Client-Configuration)). GCV defines a variety of functions in the global namespace (see Helpful Functions) to help you make Bootstrap tours that function well in a single-page application. See the default tour - `config/tours/default.js` - for examples of how to use these functions.
+GCV supports tours via [Bootstrap Tour](http://bootstraptour.com/). To add a tour to GCV, place the tour script in `config/tours/` and add an entry for the tour in `config/config.json` (see [[Client Configuration|Client-Configuration]]). GCV defines a variety of functions in the global namespace (see Helpful Functions) to help you make Bootstrap tours that function well in a single-page application. See the default tour - `config/tours/default.js` - for examples of how to use these functions.
 
 ## Anatomy of a Tour
 
