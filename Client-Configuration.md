@@ -32,7 +32,8 @@ The json contains a list of data-store objects and conforms to the following sch
     ...
   ],
   "miscellaneous": {
-    "geneSearchPlaceholder": String
+    "geneSearchPlaceholder": String,
+    "communicationChannel": String  // the channel to use for inter-application communication
   },
   "servers": [ 
   {
