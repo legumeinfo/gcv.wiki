@@ -27,7 +27,7 @@ where `ev` is a [message event](https://developer.mozilla.org/en-US/docs/Web/Eve
 The messages GCV currently implements conform to the following schema:
 ```javascript
 {
-  type: "mouseover" | "mouseout",
+  type: "select" | "deselect",
   targets: {
     organism?: String,  // an organism identifier of the form "<genus> <species>"
     chromosome?: String,  // a chromosome identifier
@@ -48,6 +48,6 @@ The messages GCV currently implements conform to the following schema:
   }
 }
 ```
-Each message can specify one or more of the targets attributes. The catch is that each "mouseover" event must be followed by a "mouseout" event and each "mouseout" event must be preceded by a "mouseover" event.
+Each message can specify one or more of the targets attributes. The catch is that each "select" event must be followed by a "deselect" event and each "deselect" event must be preceded by a "select" event. The targets attributes of the corresponding select and deselect events must be the same.
 
 Finally, note that this API is under development and is subject to changes.
