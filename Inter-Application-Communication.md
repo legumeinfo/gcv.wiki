@@ -8,7 +8,7 @@ You can subscribe to a channel as follows:
 ```javascript
 var bc = new BroadcastChannel('GCV');
 ```
-As in the example, GCV subscribes to the "GCV" channel, though this will be made configurable.
+Here, the "GCV" channel is being subscribed to. By default, GCV does not subscribe to a channel (no inter-application communication). To enable inter-application communication, a channel must be specified. See [[Client Configuration|Client-Configuration]] for details.
 
 Messages can then be sent as follows:
 ``` javascript
