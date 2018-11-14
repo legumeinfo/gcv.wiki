@@ -31,7 +31,7 @@ The messages GCV currently implements conform to the following schema:
   targets: {
     organism?: String,  // an organism identifier of the form "<genus> <species>"
     chromosome?: String,  // a chromosome identifier
-    gene?: String,  // a gene identifier
+    genes?: String[],  // an array of gene identifiers
     family?: String,  // a gene family identifier
     extent?: Integer[2],  // a length 2 array representing a genomic interval
     block?: {  // an object representing a pairwise synteny block
