@@ -23,7 +23,7 @@ GCV assumes each returned track's genes are in the order they occur on the track
 * **Data Params**
 
   `genes=[gene_id, ...]` <br />
-  `neighbors=Number`
+  `neighbors=Integer`
 
 * **Success Response:**
 
@@ -424,6 +424,69 @@ Takes a set of gene families and a chromosome as input and returns all the genes
       data: {
         chromosome: "glyma.Chr06",
         query: ["phytozome_10_2.59311269", "phytozome_10_2.59048794", "phytozome_10_2.59311269"]
+      },
+      type: "POST",
+      success: function (r) {
+        console.log(r);
+      }
+    });
+  ```
+
+
+**Span to Context**
+----
+Takes a chromosome identifier and a genomic interval on that chromosome.
+Returns a context - focus gene and number of flanking genes, or _neighbors_ - that best represents the interval on the chromosome.
+
+* **URL**
+
+  /v1_1/span-to-context/
+
+* **Method:**
+
+  `POST`
+  
+*  **URL Params**
+
+   **Required:**
+ 
+  None
+
+* **Data Params**
+
+  `chromosome=chromosome_id` <br />
+  `begin=Integer` <br />
+  `end=Integer`
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:**
+  ```javascript
+  {
+    "gene": String,
+    "neighbors": Integer,
+  }
+  ```
+ 
+* **Error Response:**
+
+  * **Code:** 404 NOT FOUND
+
+  OR
+
+  * **Code:** 400 BAD REQUEST
+
+* **Sample Call:**
+
+  ```javascript
+    $.ajax({
+      url: "/v1_1/span-to-context/",
+      dataType: "json",
+      data: {
+        chromosome: "phavu.Chr02",
+        begin: 13142457,
+        end: 13496658,
       },
       type: "POST",
       success: function (r) {
