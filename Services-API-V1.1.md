@@ -81,7 +81,7 @@ GCV assumes each returned track's genes are in the order they occur on the track
 
 **Search Micro-Synteny Tracks**
 ----
-Takes a query track, that is, an ordered list of gene family identifiers and search parameters: minimum number of matched families and maximum number of non-matched families between any two matched families.
+Takes a query track, that is, an ordered list of gene family identifiers and search parameters: minimum number/percentage of matched families and maximum number/percentage of non-matched families between any two matched families.
 Returns all micro-synteny contexts (tracks) in the database that meet the given parameter constraints.
 GCV assumes each returned track's genes are in the order they occur on the track's chromosome.
 
@@ -102,8 +102,8 @@ GCV assumes each returned track's genes are in the order they occur on the track
 * **Data Params**
 
   `query=[family_id, ...]` <br />
-  `matched=Integer` <br />
-  `intermediate=Integer`
+  `matched=Float` <br />
+  `intermediate=Float`
 
 * **Success Response:**
 
@@ -149,7 +149,7 @@ GCV assumes each returned track's genes are in the order they occur on the track
       dataType: "json",
       data: {
         query: ["phytozome_10_2.59177331", "phytozome_10_2.59249630", "phytozome_10_2.59166071"],
-        matched: 6,
+        matched: 0.6,
         intermediate: 3
       },
       type: "POST",
