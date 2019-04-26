@@ -13,6 +13,10 @@ The json contains a list of data-store objects and conforms to the following sch
     "name": String,
     "slogan": String
   },
+  "communication": {
+    "communicate": boolean,  // whether communication should be enabled (false by default
+    "channel": String  // the default channel (communication will not be available if not defined)
+  },
   "dashboard": {
     "search": {
       "img": String  // URL to example screenshot
@@ -33,7 +37,6 @@ The json contains a list of data-store objects and conforms to the following sch
   ],
   "miscellaneous": {
     "geneSearchPlaceholder": String,
-    "communicationChannel": String  // the channel to use for inter-application communication
   },
   "servers": [ 
   {
