@@ -1,0 +1,25 @@
+The Genome Context Viewer is a menagerie of algorithms. This page is an inventory of the algorithms. Its purpose is posterity, education, and to help the developers remember what in the world these algorithms do and where they live.
+
+### Alignment
+* Smith-Waterman
+* Repeat
+* Multiple alignment by profile hierarchical hidden Markov model training
+
+### Clustering
+* Hierarchical clustering
+
+### Collections
+* Disjoint-set (union-find)
+
+### Distance Metrics
+* Levenshtein
+
+### Intervals
+* Greedy interval scheduling
+
+### Sequence Analysis
+* Breakpoint reversal sort
+
+### Synteny
+* Fixed-radius near neighbors (gaps and islands)
+* DAGchainer/MCScanX
