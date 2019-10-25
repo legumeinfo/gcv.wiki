@@ -16,6 +16,7 @@ The Genome Context Viewer is a menagerie of algorithms. This page is an inventor
 
 ### Intervals
 * Greedy interval scheduling
+* Weighted interval scheduling dynamic program
 
 ### Sequence Analysis
 * Breakpoint reversal sort
