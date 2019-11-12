@@ -11,7 +11,8 @@ The json contains a list of data-store objects and conforms to the following sch
     "url": String,
     "img": String,  // URL to brand image
     "name": String,
-    "slogan": String
+    "slogan": String,
+    "hide": Boolean  // whether or not to hide the name and slogan until a mouseover (default=true)
   },
   "communication": {
     "communicate": boolean,  // whether communication should be enabled (false by default
