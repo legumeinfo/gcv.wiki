@@ -43,6 +43,8 @@ The json contains a list of data-store objects and conforms to the following sch
   {
     "id": String,  // a unique identifier with no spaces or symbols
     "name": String,  // the name displayed in the UI
+    "description": String  // A brief description of the server
+    "website": String  // URL to server's website
     "microMulti": {
       "type": "GET" | "POST",
       "url": String
