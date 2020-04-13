@@ -6,7 +6,7 @@ The Genome Context Viewer is a menagerie of algorithms. This page is an inventor
 * Multiple alignment by profile hierarchical hidden Markov model training
 
 ### Clustering
-* Hierarchical clustering
+* Agglomerative hierarchical clustering
 
 ### Collections
 * Disjoint-set (union-find)
