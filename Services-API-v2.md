@@ -93,7 +93,7 @@ Returns the chromosome object that matches the given identifier.
       "genus": String,
       "species": String,
       "genes": [gene_id, ...],
-      "fammilies": [family_id, ...]
+      "families": [family_id, ...]
     }
   }
   ```
@@ -156,7 +156,7 @@ The returned tracks' genes are in the order they occur on the their chromosome.
   ```javascript
   {
     "tracks": [{
-      "name": String,
+      "name": chromosome_id,
       "genus": String,
       "species": String,
       "genes": [gene_id, ...],
@@ -226,8 +226,8 @@ Returns the pairwise macro-synteny blocks of the aligned target chromosomes (or 
       "genus": String,
       "species": String,
       "blocks": [{
-        "i": Integer  // gene index in reference chromosome
-        "j": Integer  // gene index in reference chromosome
+        "i": Integer  // gene index on reference chromosome
+        "j": Integer  // gene index on reference chromosome
         "fmin": Integer,
         "fmax": Integer,
         "orientation": "-" | "+"
