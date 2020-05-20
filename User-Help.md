@@ -1,45 +1,154 @@
+<!---
 ![genomic context view](https://github.com/ncgr/lis_context_viewer/blob/master/img/userdoc/context_viewer1.png?raw=true)
-A genome context is simply a region of a genome considered only with respect to the ordering and orientation of its annotated gene content. The primary visualization of a context in the tool is as a horizontal track in which triangular glyphs represent the genes in the order that they occur in the segment. Gene glyphs have a directionality that indicates the strand orientation of the gene with respect to the other genes in the segment. Horizontal lines connecting the gene glyphs reflect the physical intergenic distances with thickness.
+-->
 
-Most significantly, the gene glyphs are assigned colors that reflect their memberships in gene families, providing a visual overview of which genes within and between tracks share significant similarity due to some homologous relationship between them. The association of each color with a gene family in the given view
-is given in a Legend. Note that colors are only assigned to gene families represented by at least two different genes in the view; genes assigned to families that have no other representatives in the view are colored white but have solid outlines, while genes without family assignments appear as white with dashed outlines.
+The Genome Context Viewer is a micro-synteny viewer that can load data from multiple sources simultaneously, enabling the comparative analysis of data curated by independent data providers.
 
-# Basic and Search Views
-The context viewer is composed of two views: the basic view and the search view. The basic view is built from the genes in the subtree rooted at a given internal node of a phylotree. Each track in this view is centered on a gene from the subtree, the glyphs of which have thick black outlines. The search view is built from tracks that have similar gene family content to a query track.
 
-## Tracks
-The track labels have mouse over and click interactivity. If a track is moused over the intergenic distances between genes on the track are shown numerically, along with the names and positions of all genes in the segment. If a track is clicked a widget will appear with a variety of links including the option to use the selected track as the query track for a search.
+# Sources
 
-## Genes
-Gene glyphs have mouse over and click interactivity. If a glyph is moused over its name and genomic position are shown. If a gene is clicked a widget will appear with a variety of links related to the gene, such as a link to the source of the gene annotation.
+_Sources_ are data providers that allow the Genome Context Viewer access to their databases via web services. The Genome Context Viewer can load data from multiple sources simultaneously, enabling the comparative analysis of data curated by independent providers.
 
-## Legend
-Clicking the legend button will show a widget with a legend of gene family names and their respective colors. Each family in the legend has mouse over and click interactivity. If a gene family is moused over all genes that do not belong to that family will be faded and the names and genomic position of the family members will be shown. If a gene family is clicked a widget will appear with a variety of links for the family and its members in the view.
 
-## Parameters
-Clicking the parameters button will show a widget that can be used to tune different aspects of the current view. In the basic view this is limited to the neighbors parameter, which is used to determine the size of the the tracks in the basic view and the size of the query track in the search view. Specifically, given a gene (the center of the track), the track is constructed by finding the n closest genes in both directions on the chromosome, where n is the neighbors parameter. For example, if the neighbors parameter is set to 5, then the length of the track would be 11: 1 for the center gene and 5 neighbors in both directions on the chromosome.
+# Micro-Synteny
 
-## Cookies and URL
-The current session's parameters and color scheme are saved to a cookie. This means they will be persistent between uses of the viewer. Every change to the parameters is also reflected in the URL. This allows easy sharing of context views. Note: if parameters are specified in the URL they will overload any that are loaded from a cookie.
+A _genome context_ is simply a region of a genome considered only with respect to the ordering and orientation of its annotated gene content. The primary visualization of a context in the Genome Context Viewer is the micro-synteny viewer, which depicts contexts as a horizontal _tracks_ in which triangular glyphs represent the genes in the order that they occur in the segment. Gene glyphs have a directionality that indicates the strand orientation of the gene with respect to the other genes in the segment. Horizontal lines connecting the gene glyphs reflect the physical intergenic distances with thickness.
 
-# Search View
-A context search is performed by querying a database for tracks with similar gene family content to a query track. The result tracks found are then aligned to the query track using a sequence alignment. The search view displays the query track and the result track alignments.
+Most significantly, the gene glyphs are assigned colors that reflect their functional annotation, providing a visual overview of which genes within and between tracks share significant similarity due to some homologous relationship between them. The association of each color with an annotation in the view
+is given in a Legend. Note that colors are only assigned to annotations represented by at least two different genes in the view; genes assigned to annotations that have no other representatives in the view are colored white with a solid outline, while genes without annotation assignments appear as white with dashed outlines. Such genes are depicted in the legend as singletons and orphans, respectively.
 
-## Parameters
-The search view contains additional parameters not present in the basic view, specifically parameters for querying the database, for selecting the alignment algorithm used to align result tracks, for tuning the behavior of the alignment algorithms, and for ordering the alignments shown in the view.
+## Query Genes and Tracks
 
-As in the basic view, the query track is built from a center, or focus, gene by finding the genes the neighboring genes on the center's chromosome. Once the genes that make up the query track have been found, the families of those genes are then used to find other tracks with similar gene family content. The matched families parameter specifies the minimum number of families that must match between the query track and a track with similar gene family content in order for that similar track to be returned as a query result. The intermediate genes parameter specifies the maximum number of genes whose families do not belong to the set of query track families that may be between two genes with matched families in a result track.
+What tracks are drawn in the micro-synteny viewer is dictated by a set of _query genes_ provided by the user. Given one or more query genes, a micro-synteny _query track_ is constructed for each gene from the genes, or _neighbors_, that flank it on its chromosome. The Genome Context Viewer then searches one or more sources for tracks that have similar functional annotation content.
 
-The scroll input is used to "scroll" in either direction on the query track's chromosome. In other words, given a scroll distance and direction from the current focus gene, a new query is made with the track built around the new focus found with these parameters.
+### Parameters
+* Neighbors - The number of flanking genes used when constructing query tracks.
 
-The context viewer uses sequence alignment algorithms to align each result track to the query track based on gene family content. The algorithm parameter is used to select the alignment algorithm: Smith-Waterman or the Repeat algorithm. The Repeat algorithm is a modification of Smith-Waterman that finds repeated matches. The match, mismatch, and gap parameters are use to tune these algorithms. The threshold parameter specifies the minimum score an alignment must have in order to be displayed. Note, the forward and reverse of each track are aligned to the query track. For Smith-Waterman, the orientation with the higher score is displayed. For the Repeat algorithm, all alignments are kept and displayed as related tracks. This has the advantage of nicely capturing inversions.
+## Query Track Clustering
 
-Lastly, the order parameter specifies the order in which the tracks will be displayed: by chromosome name or edit distance. The query track will always be the first track in the display, regardless of the selected ordering.
+When multiple query tracks are present, they are clustered using [[agglomerative hierarchical clustering|Algorithms]] with Levenshtein distance as the distance metric. This allows users to consider distinct contexts simultaneously and prevents dissimilar tracks from affecting downstream analysis. Each resulting cluster is displayed in its own micro-synteny viewer.
 
-After a query or tuning the parameters, the number of result tracks returned by the query and the number of tracks with alignment scores high enough to be displayed is shown in a notification at the top of the page.
+### Parameters
+* Linkage - Determines the distance between clusters as a function of the pairwise distances between their genes.
+  * Average - The average distance from all the genes in one cluster to all the genes in the other cluster.
+  * Single - The shortest distance between any gene in one cluster to any gene in the other cluster.
+  * Complete - The longest distance between any gene in one cluster to any gene in the other cluster.
+* Threshold - The maximum distance apart two clusters can be before they are considered distinct clusters.
 
-## Legend
-The legend widget in the search view also contains a synteny dot plot widget. A plot can be loaded into the synteny widget by clicking the plot button at the right end of a track. The points in the plot represent genes whose families are the same as those of the query track. If the local tab is selected, the genes in the track are those of the selected track. If the global tab is selected, then the genes are all the genes from the selected track's chromosome whose families match those of the query track. The synteny widget is a quick way to identify interesting genomic content such as duplications and inversions. Note: clicking and dragging on a dot plot will highlight a region and then zoom in on it.
+## Micro-Synteny Search
 
-## Dot Plots
-The dot plots tab shows all the local and global plots of the current view.
+Micro-synteny search is the primary function of the Genome Context Viewer. For each cluster of query tracks, the Genome Context Viewer searches one or more databases for tracks that have similar functional annotation content. Note, the ordering of the genes is not taken into consideration while searching.
+
+### Parameters
+* Min matched annotations - The minimum number of genes a similar track must have that match an annotation from the query tracks.
+* Max insertion size - The maximum number of genes that can be in-between matched genes in a similar track.
+
+## Track Alignment
+
+The tracks within each micro-synteny viewer are aligned based on the functional annotations of the their genes. This is done to emphasize the preservation and variation of structure among the tracks. Query tracks are multiple aligned using a profile hidden Markov model and search result tracks are pairwise aligned to the consensus of the multiple alignment using a local alignment algorithm. Inversions and tandem duplications are drawn on separate lines to emphasize the variation of structure.
+
+### Parameters
+* Algorithm - The local alignment algorithm used to align search result tracks.
+  * Smith-Waterman - Finds the highest scoring local alignment.
+  * Repeat - Finds one or more local alignments, i.e. tandem duplications and/or multiple sub-alignment within a single track.
+* Match - The score used when two gene annotations in the alignment match.
+* Mismatch - The score penalty used when two gene annotations in the alignment mismatch.
+* Gap - The score penalty used when a gene annotation is inserted or deleted in the alignment.
+* Score - The minimum score an alignment must have to be drawn in the viewer.
+* Threshold - The minimum score a segment (e.g. an inversion) must have to be included in an alignment.
+
+## Interactivity
+
+### Genes
+* Mouseover - Mousing over a gene will fade all other elements and show a popup with additional information about the gene.
+* Click - Clicking a gene will open a new window in the view with additional information about the gene. This window can be configured by site administrators to include links to other relevant gene pages/sites.
+ 
+### Functional Annotations
+* Mouseover - Mousing over a functional annotation in the micro-synteny legend will fade all other elements except the genes that have that annotation.
+* Click - Click a functional annotation will open a new window in the view with additional information about the annotation. This window can be configured by site administrators to include links to other relevant annotation pages/sites.
+
+### Tracks
+* Mouseover - Mousing over the label on the left side of a micro-synteny track will fade everything else except the organism the track belongs to in the macro-synteny legend.
+* Click - Clicking the label of a track will open a new window in the view with additional information about the track. This window can be configured by site administrators to include links to other relevant track pages/sites.
+
+### Plot
+* Click - Clicking the plot button on the right side of a micro-synteny track will show a popup with "local" and "global" links. These will open pairwise local and global plots for the track, respectively.
+
+
+# Dot Plots
+
+Pairwise gene-loci dot plots between any track and the query tracks can be loaded on-demand to further elucidate structure.
+
+## Local
+
+Local plots depict only the genes from the micro-synteny tracks being compared.
+
+## Global
+
+Global plots depict the genes from the micro-tracks being compared in addition to all the gene's from the selected track's chromosome that have a functional annotation present in the query track being plotted against.
+
+## Interactivity
+
+### Dots (Genes)
+* Mouseover - Same as micro-synteny gene mouseover.
+* Click - Same as micro-synteny gene click.
+
+### Plot
+* Click-drag-release - Clicking and dragging the mouse on a dot plot will highlight a portion of the plot. When the click is released, the plot will zoom to contain only the highlighted region.
+* Double-click - Double clicking on a plot will revert it to its original zoom level.
+
+
+# Macro-Synteny
+
+Macro-synteny visualizations are used to put micro-synteny tracks into context by displaying chromosome-scale pairwise synteny blocks for the chromosomes of the query tracks. These blocks are computed on-demand by one or more databases using an [[MCScanX|Algorithms]] style algorithm on the genes of the chromosomes using their functional annotations to define homology among the genes. Chromosome-scale pairwise synteny blocks are colored by genus and species.
+
+## Reference Blocks
+
+Reference blocks can be computed using the chromosome of any of the query tracks as a reference. The genomic interval corresponding to the chromosome's query track is highlighted, putting the micro-synteny structures into the context of the macro-synteny structures.
+
+### Parameters
+* Min matched annotations - The minimum number of genes a block must have that match an annotation from the reference chromosome. 
+* Max insertion size - The maximum number of genes that can be in-between matched genes in a block.
+* Max annotation size - The maximum number of genes an annotation can have on either chromosome before the annotation isn't considered  when computing blocks.
+
+## Circos Blocks
+
+Circos blocks can be computed between the chromosomes of the query tracks within a cluster. As with the reference blocks, the genomic intervals corresponding to the query tracks are highlighted. Additionally, the all-pairs comparison can reveal structures that are preserved among all or a subsets of the query track chromosomes.
+
+### Parameters
+Circos blocks shares parameters with reference blocks.
+
+## Interactivity
+
+### Blocks
+* Mouseover - Mousing over a synteny block will fade all other elements except the block's organism in the macro-synteny legend and show a popup with additional information about the block.
+
+### Chromosomes
+* Mouseover - Mousing over a chromosome will fade all other elements except the chromosome's organism in the macro-synteny legend and micro-synteny tracks from that chromosome.
+
+### Highlight
+* Drag-and-drop - Dragging and dropping the bar that highlights the portion of the chromosome that corresponds to a micro-synteny view will load the micro-synteny view for the newly highlighted portion of the chromosome.
+
+### Organisms
+* Mouseover - Mousing over an organism in the macro-synteny legend will fade all other elements except the macro-synteny chromosomes and micro-synteny tracks that belong to the organism.
+
+
+# Pipelines
+
+_Pipelines_ are a component of the user interface used to describe a particular view and convey what stage it's at in its data loading process. For instance, there is a pipeline for the Genome Context Viewer itself that depicts the previously described flow of data from a set of query genes to a set of clustered and multiple aligned query tracks. Each stage in a pipeline is depicted as a _process_, and each process is composed of _subprocesses_. Each (sub)process has a status that is depicted by a color: green (success), blue (info), yellow (warning), or red (failure). The pipelines and (sub)process status are intended to add clarity to the mechanics of the view while conveying issues that may occur, e.g. a source has gone offline or the alignment score parameter is so high no alignments were drawn.
+
+
+# Layout
+
+The Genome Context Viewer uses the _docker_ layout paradigm to organize the various parts of the user interface. This paradigm is composed of _windows_, _containers_, and _stacks_. Each part of the user interface, such as individual visualizations, is contained within a window, and each window is contained within a container, though a container itself can contain multiple windows and containers. Containers are _tiled_ to form a mosaic that fills the view. Users can resize containers by clicking and dragging the divider between them. Users can also move windows from one container to another, or form a new container by clicking a window's tab and dragging it to a new location in the view. Similarly, windows can be stacked within a container by dragging a window to the tabs of an existing container. When the windows in a container are stacked, only one window is visible at a time. Which window is visible is determined by what window's tab the user has select; like tabs in a web browser.
+
+When a view is first loaded there is a window for the micro-synteny legend and a window for the macro-synteny legend, each with its own container. Once the micro-synteny query tracks are loaded and clustered, a window is added for each cluster's micro-synteny viewer. Again, each such window has its own container. These are the primary windows of the view and cannot be closed. All other windows are added dynamically based on user interactions. Whenever a window is dynamically added, it is stacked in the container of the window that spawned it. If an interaction attempts to add a window that's already in the view, the window will be made visible, even if it has been moved from the stack it was originally added to.
+
+
+# Inter-Application Communication
+
+The Genome Context Viewer can [[interact with other applications|Inter-Application-Communication]]. If this feature has been enabled by the site administrator, then a broadcast icon will be in the upper-right corner of the viewer. Clicking this icon shows a widget that allows you to enter a communication channel and connect to it. In general what interactions are supported between the Genome Context Viewer and other applications is determined by site administrators. Suffice it to say that multiple instances of the Genome Context Viewer running in the same web browser can interact via this mechanism.
+
+# URLs
+
+The query genes and all parameter values are encoded in the URL. This allows contexts to be easily bookmarked and shared with others.
