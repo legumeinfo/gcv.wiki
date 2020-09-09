@@ -7,7 +7,7 @@ The json contains a list of data-store objects and conforms to the following sch
 ```javascript
 {
   "brand": {
-    "favicon": String  // URL to favicon
+    "favicon": String,  // URL to favicon
     "url": String,
     "img": String,  // URL to brand image
     "name": String,
@@ -19,12 +19,24 @@ The json contains a list of data-store objects and conforms to the following sch
     "channel": String  // the default channel (communication will not be available if not defined)
   },
   "dashboard": {
-    "search": {
-      "img": String  // URL to example screenshot
+    "gcvScreenshot": {
+      "img": String,  // URL to example screenshot
       "caption": String
     },
-    "multi": {
-      "img": String  // URL to example screenshot
+    "trackScreenshot": {
+      "img": String,  // URL to example screenshot
+      "caption": String
+    },
+    "microsyntenyScreenshot": {
+      "img": String,  // URL to example screenshot
+      "caption": String
+    },
+    "dotplotsScreenshot": {
+      "img": String,  // URL to example screenshot
+      "caption": String
+    },
+    "macrosyntenyScreenshot": {
+      "img": String,  // URL to example screenshot
       "caption": String
     },
     "examples": [String, ...]  // each string should contain HTML with a description and link to an example
@@ -37,50 +49,46 @@ The json contains a list of data-store objects and conforms to the following sch
     ...
   ],
   "miscellaneous": {
-    "geneSearchPlaceholder": String,
+    "searchHelpText": String,
   },
-  "servers": [ 
+  "servers": [
   {
     "id": String,  // a unique identifier with no spaces or symbols
     "name": String,  // the name displayed in the UI
     "description": String  // A brief description of the server
     "website": String  // URL to server's website
-    "microMulti": {
+    "genes": {
       "type": "GET" | "POST",
       "url": String
-    },  
+    },
+    "chromosome": {
+      "type": "GET" | "POST",
+      "url": String
+    },
     "microSearch": {
       "type": "GET" | "POST",
       "url": String
-    },  
-    "microQuery": {
-      "type": "GET" | "POST",
-      "url": String
-    },  
-    "macro": {
+    },
+    "blocks": {
       "type": "GET" | "POST",
       "url": String
     },
-    "macroColors": {
-      "scriptUrl": String,  // the JavaScript script that will provide the coloring function for macro-synteny data loaded from this data-store
-      "functionName": String,  // the coloring function exported by the script
+    "region": {
+      "type": "GET" | "POST",
+      "url": String
     },
-    "familyTreeLink": {
+    "search": {
       "type": "GET" | "POST",
       "url": String
     },
     "geneLinks": {
       "type": "GET" | "POST",
       "url": String
-    },  
-    "plotGlobal": {
+    },
+    "familyTreeLink": {
       "type": "GET" | "POST",
       "url": String
-    },  
-    "nearestGene": {
-      "type": "GET" | "POST",
-      "url": String
-    }   
+    },
   },
   ...
 ]}
