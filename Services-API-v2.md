@@ -10,11 +10,11 @@ Returns a list of gene objects that match the identifiers.
 * **Method:**
 
   `POST`
-  
+
 *  **URL Params**
 
    **Required:**
- 
+
   None
 
 * **Data Params**
@@ -37,7 +37,7 @@ Returns a list of gene objects that match the identifiers.
     }, ...]
   }
   ```
- 
+
 * **Error Response:**
 
   * **Code:** 400 BAD REQUEST
@@ -71,11 +71,11 @@ Returns the chromosome object that matches the given identifier.
 * **Method:**
 
   `POST`
-  
+
 *  **URL Params**
 
    **Required:**
- 
+
   None
 
 * **Data Params**
@@ -97,7 +97,7 @@ Returns the chromosome object that matches the given identifier.
     }
   }
   ```
- 
+
 * **Error Response:**
 
   * **Code:** 404 NOT FOUND
@@ -136,11 +136,11 @@ The returned tracks' genes are in the order they occur on the their chromosome.
 * **Method:**
 
   `POST`
-  
+
 *  **URL Params**
 
    **Required:**
- 
+
   None
 
 * **Data Params**
@@ -164,7 +164,7 @@ The returned tracks' genes are in the order they occur on the their chromosome.
     }, ...]
   }
   ```
- 
+
 * **Error Response:**
 
   * **Code:** 400 BAD REQUEST
@@ -200,11 +200,11 @@ Returns the pairwise macro-synteny blocks of the aligned target chromosomes (or 
 * **Method:**
 
   `POST`
-  
+
 *  **URL Params**
 
    **Required:**
- 
+
   None
 
 * **Data Params**
@@ -235,7 +235,7 @@ Returns the pairwise macro-synteny blocks of the aligned target chromosomes (or 
     }, ...]
   }
   ```
- 
+
 * **Error Response:**
 
   * **Code:** 400 BAD REQUEST
@@ -254,6 +254,126 @@ Returns the pairwise macro-synteny blocks of the aligned target chromosomes (or 
         targets: ["glyma.Chr06"],
       },
       type: "POST",
+      success: function (r) {
+        console.log(r);
+      }
+    });
+  ```
+
+
+**Search**
+----
+Takes a query string.
+Returns gene names and/or chromosome regions that are similar to the query.
+
+* **URL**
+
+  /search/
+
+* **Method:**
+
+  `GET`
+
+*  **URL Params**
+
+   **Required:**
+
+  `q=String`
+
+* **Data Params**
+
+  None
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:**
+  ```javascript
+  {
+    "genes": [gene_name, ...]
+    "regions": [{
+      "chromosome": String,
+      "start": Integer,
+      "stop": Integer
+    }, ...]
+  }
+  ```
+
+* **Error Response:**
+
+  * **Code:** 400 BAD REQUEST
+
+* **Sample Call:**
+
+  ```javascript
+    $.ajax({
+      url: "/search/",
+      dataType: "json",
+      data: {
+        q: "Phvul.002G100400 phavu.Chr02:13142457-13496658",
+      },
+      type: "GET",
+      success: function (r) {
+        console.log(r);
+      }
+    });
+  ```
+
+
+**Chromosome Region**
+----
+Takes a chromosome name and an interval on the chromosome (start and stop locations).
+Returns the name of the gene at the center of the interval and the number of genes (neighbors) on either side of the gene within the interval.
+
+* **URL**
+
+  /chromosome-region/
+
+* **Method:**
+
+  `GET`
+
+*  **URL Params**
+
+   **Required:**
+
+  `chromosome=String` <br />
+  `start=Integer` <br />
+  `stop=Integer`
+
+* **Data Params**
+
+  None
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:**
+  ```javascript
+  {
+    "region": {
+      "gene": String,
+      "neighbors": Integer
+    }
+  }
+  ```
+
+* **Error Response:**
+
+  * **Code:** 400 BAD REQUEST
+
+* **Sample Call:**
+
+  ```javascript
+    $.ajax({
+      url: "/chromosome-region/",
+      dataType: "json",
+      data: {
+        chromosome: "phavu.Chr02",
+        start: 13142457,
+        stop: 13496658,
+      },
+      type: "GET",
       success: function (r) {
         console.log(r);
       }
