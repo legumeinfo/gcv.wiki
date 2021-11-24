@@ -12,10 +12,10 @@ Developers interested in configuring their own version of the GCV client should 
 * [[Running and Deploying the Client|Running-and-Deploying-the-Client]]
 
 Developers interested in deploying the the GCV server should visit:
-* [[Configuring and Loading Chado|Configuring-and-Loading-Chado]]
-* [[Running and Deploying the Server|Running-and-Deploying-the-Server]]
+* [[Configuring and Loading Chado|Configuring-and-Loading-Chado]] (deprecated)
+* [[Running and Deploying the Server|Running-and-Deploying-the-Server]] (deprecated)
 
 And developers interested in learning more about the GCV services API should visit:
-* [[Services API v2|Services-API-v2]]
+* [[Services API v2|Services-API-v2]] (deprecated)
 * [[Services API v1.1|Services-API-v1.1]] (deprecated)
 * [[Services API v1|Services-API-v1]] (deprecated)
