@@ -62,31 +62,31 @@ The json contains a list of data-store objects and conforms to the following sch
       "url": String
     },
     "chromosome": {
-      "type": "GET" | "POST",
+      "type": "GET" | "POST" | "GRPC",
       "url": String
     },
     "microSearch": {
-      "type": "GET" | "POST",
+      "type": "GET" | "POST" | "GRPC",
       "url": String
     },
     "blocks": {
-      "type": "GET" | "POST",
+      "type": "GET" | "POST" | "GRPC",
       "url": String
     },
     "region": {
-      "type": "GET" | "POST",
+      "type": "GET" | "POST" | "GRPC",
       "url": String
     },
     "search": {
-      "type": "GET" | "POST",
+      "type": "GET" | "POST" | "GRPC",
       "url": String
     },
     "geneLinks": {
-      "type": "GET" | "POST",
+      "type": "GET" | "POST" | "GRPC",
       "url": String
     },
     "familyTreeLink": {
-      "type": "GET" | "POST",
+      "type": "GET" | "POST" | "GRPC",
       "url": String
     },
   },
