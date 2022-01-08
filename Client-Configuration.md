@@ -90,6 +90,34 @@ The json contains a list of data-store objects and conforms to the following sch
       "url": String
     },
   },
+  "defaultParameters": {
+    "gene": {
+      "macroSynteny": {
+        "matched": Number,  // positive integer
+        "intermediate": Number,  // non-negative integer
+        "mask": Number,  // positive integer
+      },
+      "macroSyntenyOrder": "chromosome" | "position",
+      "microSynteny": {
+        "neighbors": Number,  // positive integer
+        "matched": Number,  // non-zero percent as decimal (<1) or positive integer (≥1)
+        "intermediate": Number,  // percent as decimal (<1) or non-negative integer (≥0)
+      },
+      "microSyntenyAlignment": {
+        "algorithm":  "repeat" | "smith-water",
+        "match": Number,  // positive integer
+        "mismatch": Number,  // positive integer
+        "gap": -1,  // negative integer
+        "score": 30,  // positive integer
+        "threshold": 25,  // positive integer
+      },
+      "microSyntenyClustering": {
+        "linkage": "average" | "single" | "complete",
+        "cthreshold": 20,  // positive integer
+      },
+      "microSyntenyOrder": "chromosome" | "distance",
+    },
+  },
   ...
 ]}
 ```
