@@ -20,23 +20,38 @@ The json contains a list of data-store objects and conforms to the following sch
   },
   "dashboard": {
     "gcvScreenshot": {
-      "img": String,  // URL to example screenshot
+      "img": String,  // URL to example screenshot (not required if using "responsive")
+      "responsive": [String, ...], // an array of string where each string contains two space separated values
+                                   // the first being a path to an image and the second being the image's intrinsic size
+                                   // e.g. ["screenshot-600w.png 600w", ...]
       "caption": String
     },
     "trackScreenshot": {
-      "img": String,  // URL to example screenshot
+      "img": String,  // URL to example screenshot (not required if using "responsive")
+      "responsive": [String, ...], // an array of string where each string contains two space separated values
+                                   // the first being a path to an image and the second being the image's intrinsic size
+                                   // e.g. ["screenshot-600w.png 600w", ...]
       "caption": String
     },
     "microsyntenyScreenshot": {
-      "img": String,  // URL to example screenshot
+      "img": String,  // URL to example screenshot (not required if using "responsive")
+      "responsive": [String, ...], // an array of string where each string contains two space separated values
+                                   // the first being a path to an image and the second being the image's intrinsic size
+                                   // e.g. ["screenshot-600w.png 600w", ...]
       "caption": String
     },
     "dotplotsScreenshot": {
-      "img": String,  // URL to example screenshot
+      "img": String,  // URL to example screenshot (not required if using "responsive")
+      "responsive": [String, ...], // an array of string where each string contains two space separated values
+                                   // the first being a path to an image and the second being the image's intrinsic size
+                                   // e.g. ["screenshot-600w.png 600w", ...]
       "caption": String
     },
     "macrosyntenyScreenshot": {
-      "img": String,  // URL to example screenshot
+      "img": String,  // URL to example screenshot (not required if using "responsive")
+      "responsive": [String, ...], // an array of string where each string contains two space separated values
+                                   // the first being a path to an image and the second being the image's intrinsic size
+                                   // e.g. ["screenshot-600w.png 600w", ...]
       "caption": String
     },
     "examples": [String, ...]  // each string should contain HTML with a description and link to an example
