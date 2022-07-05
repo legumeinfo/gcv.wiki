@@ -111,6 +111,8 @@ The json contains a list of data-store objects and conforms to the following sch
         "matched": Number,  // positive integer
         "intermediate": Number,  // non-negative integer
         "mask": Number,  // positive integer
+        "minChromosomeGenes": Number,  // positive integer
+        "minChromosomeLength": Number,  // positive integer
       },
       "macroSyntenyOrder": "chromosome" | "position",
       "microSynteny": {
