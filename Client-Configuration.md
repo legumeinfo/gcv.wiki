@@ -56,13 +56,6 @@ The json contains a list of data-store objects and conforms to the following sch
     },
     "examples": [String, ...]  // each string should contain HTML with a description and link to an example
   },
-  "tours": [
-    {
-      "script": String,  // a script in config/tours/
-      "name": String  // the tour variable declared in the script
-    },
-    ...
-  ],
   "miscellaneous": {
     "searchHelpText": String
   },
