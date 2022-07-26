@@ -58,20 +58,24 @@ The json contains a list of data-store objects and conforms to the following sch
   },
   "tours": [
     {
-      "script": String  // a script in config/tours/
+      "script": String,  // a script in config/tours/
       "name": String  // the tour variable declared in the script
     },
     ...
   ],
   "miscellaneous": {
-    "searchHelpText": String,
+    "searchHelpText": String
   },
   "servers": [
   {
     "id": String,  // a unique identifier with no spaces or symbols
     "name": String,  // the name displayed in the UI
-    "description": String  // A brief description of the server
-    "website": String  // URL to server's website
+    "description": String,  // A brief description of the server
+    "website": String,  // URL to server's website
+    "macroColors": {
+      "scriptUrl": String,  // URL for JavaScript file that provides coloring based on Genus (taxa) name
+      "functionName": String  // the name of the coloring function provided by the JavaScript
+    },
     "genes": {
       "type": "GET" | "POST",
       "url": String
