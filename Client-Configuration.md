@@ -65,10 +65,6 @@ The json contains a list of data-store objects and conforms to the following sch
     "name": String,  // the name displayed in the UI
     "description": String,  // A brief description of the server
     "website": String,  // URL to server's website
-    "macroColors": {
-      "scriptUrl": String,  // URL for JavaScript file that provides coloring based on Genus (taxa) name
-      "functionName": String  // the name of the coloring function provided by the JavaScript
-    },
     "genes": {
       "type": "GET" | "POST",
       "url": String
@@ -100,6 +96,12 @@ The json contains a list of data-store objects and conforms to the following sch
     "familyTreeLink": {
       "type": "GET" | "POST" | "GRPC",
       "url": String
+    },
+  },
+  "macroLegend": {
+    "colors": {
+      "scriptUrl": String,  // URL for JavaScript file that provides coloring based on Genus (taxa) name
+      "functionName": String  // the name of the coloring function provided by the JavaScript
     },
   },
   "defaultParameters": {
