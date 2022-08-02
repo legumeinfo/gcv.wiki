@@ -60,44 +60,46 @@ The json contains a list of data-store objects and conforms to the following sch
     "searchHelpText": String
   },
   "servers": [
-  {
-    "id": String,  // a unique identifier with no spaces or symbols
-    "name": String,  // the name displayed in the UI
-    "description": String,  // A brief description of the server
-    "website": String,  // URL to server's website
-    "genes": {
-      "type": "GET" | "POST",
-      "url": String
+    {
+      "id": String,  // a unique identifier with no spaces or symbols
+      "name": String,  // the name displayed in the UI
+      "description": String,  // A brief description of the server
+      "website": String,  // URL to server's website
+      "genes": {
+        "type": "GET" | "POST",
+        "url": String
+      },
+      "chromosome": {
+        "type": "GET" | "POST" | "GRPC",
+        "url": String
+      },
+      "microSearch": {
+        "type": "GET" | "POST" | "GRPC",
+        "url": String
+      },
+      "blocks": {
+        "type": "GET" | "POST" | "GRPC",
+        "url": String
+      },
+      "region": {
+        "type": "GET" | "POST" | "GRPC",
+        "url": String
+      },
+      "search": {
+        "type": "GET" | "POST" | "GRPC",
+        "url": String
+      },
+      "geneLinks": {
+        "type": "GET" | "POST" | "GRPC",
+        "url": String
+      },
+      "familyTreeLink": {
+        "type": "GET" | "POST" | "GRPC",
+        "url": String
+      },
     },
-    "chromosome": {
-      "type": "GET" | "POST" | "GRPC",
-      "url": String
-    },
-    "microSearch": {
-      "type": "GET" | "POST" | "GRPC",
-      "url": String
-    },
-    "blocks": {
-      "type": "GET" | "POST" | "GRPC",
-      "url": String
-    },
-    "region": {
-      "type": "GET" | "POST" | "GRPC",
-      "url": String
-    },
-    "search": {
-      "type": "GET" | "POST" | "GRPC",
-      "url": String
-    },
-    "geneLinks": {
-      "type": "GET" | "POST" | "GRPC",
-      "url": String
-    },
-    "familyTreeLink": {
-      "type": "GET" | "POST" | "GRPC",
-      "url": String
-    },
-  },
+    ...
+  ],
   "macroLegend": {
     "colors": {
       "scriptUrl": String,  // URL for JavaScript file that provides coloring based on Genus (taxa) name
@@ -134,6 +136,5 @@ The json contains a list of data-store objects and conforms to the following sch
       "microSyntenyOrder": "chromosome" | "distance",
     },
   },
-  ...
-]}
+}
 ```
