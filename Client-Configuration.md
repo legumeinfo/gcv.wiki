@@ -66,7 +66,7 @@ The json contains a list of data-store objects and conforms to the following sch
       "description": String,  // A brief description of the server
       "website": String,  // URL to server's website
       "genes": {
-        "type": "GET" | "POST",
+        "type": "GET" | "POST" | "GRPC",
         "url": String
       },
       "chromosome": {
@@ -90,11 +90,11 @@ The json contains a list of data-store objects and conforms to the following sch
         "url": String
       },
       "geneLinks": {
-        "type": "GET" | "POST" | "GRPC",
+        "type": "GET" | "POST",
         "url": String
       },
       "familyTreeLink": {
-        "type": "GET" | "POST" | "GRPC",
+        "type": "GET" | "POST",
         "url": String
       },
     },
