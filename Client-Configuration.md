@@ -105,6 +105,10 @@ The json contains a list of data-store objects and conforms to the following sch
       "scriptUrl": String,  // URL for JavaScript file that provides coloring based on Genus (taxa) name
       "functionName": String  // the name of the coloring function provided by the JavaScript
     },
+    "format": String  // how the contents of the macro-synteny legend will be formatted; must contain one or more of the
+                      // following placeholders: "{GENUS}", "{SPECIES}", "{CHROMOSOME}"
+                      // this formatted string is what will be passed to the function provided by the colors script
+                      // (default="{GENUS} {SPECIES}")
   },
   "defaultParameters": {
     "gene": {
