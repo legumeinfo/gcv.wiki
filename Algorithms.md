@@ -13,6 +13,7 @@ The Genome Context Viewer is a menagerie of algorithms. This page is an inventor
 
 ### Distance Metrics
 * Levenshtein
+* Multiset Jaccard with support for k-mers and reversals
 
 ### Intervals
 * Greedy interval scheduling
@@ -22,5 +23,5 @@ The Genome Context Viewer is a menagerie of algorithms. This page is an inventor
 * Breakpoint reversal sort
 
 ### Synteny
-* Fixed-radius near neighbors (gaps and islands)
+* Fixed-radius near neighbors (islands and gaps)
 * DAGchainer/MCScanX
