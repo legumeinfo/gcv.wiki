@@ -93,6 +93,10 @@ The json contains a list of data-store objects and conforms to the following sch
         "type": "GET" | "POST",
         "url": String
       },
+      "regionLinks": {
+        "type": "GET" | "POST",
+        "url": String
+      },
       "familyTreeLink": {
         "type": "GET" | "POST",
         "url": String
