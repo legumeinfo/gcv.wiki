@@ -17,3 +17,7 @@ Developers interested in deploying the the GCV server should visit:
 And developers interested in learning more about GCV's APIs should visit:
 * [[Services API|Services-API]]
 * [[Broadcast Channel API|Inter-Application-Communication]]
+
+## Inquisitive
+Anyone interested in the algorithms GCV uses should visit:
+* [[Algorithms Inventory|Algorithms]]
